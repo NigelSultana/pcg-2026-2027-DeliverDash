@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
  
 public class Driver : MonoBehaviour
 {
@@ -25,6 +26,12 @@ public class Driver : MonoBehaviour
 
     [SerializeField]
     [Range(0,1)] float deliverySFXVolume = 0.5f;
+    [SerializeField]
+    int health = 100;
+    [SerializeField]
+    float delay = 2f;
+    bool gameOver = false;
+
 
 
  
@@ -68,16 +75,31 @@ public class Driver : MonoBehaviour
         transform.Translate(0,moveAmount,0);
         
         //Debug.Log("In the game");
- 
+         if (gameOver == true)
+        {
+            delay = delay - Time.deltaTime;
+
+          if (delay <= 0)
+           {
+              SceneManager.LoadScene("GameOverScene");
+           }
+       }
     }
+ 
+ 
  
  
  
     void OnCollisionEnter2D(Collision2D collision)
     {
+        health = health - 10;
         Debug.Log("Delivery driver collided with an object!");
-    }
- 
+
+        if (health <=0)
+        {
+            gameOver = true;
+        }
+    }   
     void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log("Delivery driver collided with a trigger obect!");

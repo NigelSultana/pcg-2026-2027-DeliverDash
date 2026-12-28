@@ -15727,6 +15727,8 @@ MonoBehaviour:
   pickupSFXVolume: 0.5
   deliverySFX: {fileID: 8300000, guid: d3c4bcd3318b79041ba1e6d42c7cd852, type: 3}
   deliverySFXVolume: 0.5
+  health: 100
+  delay: 2
 --- !u!212 &917895366
 SpriteRenderer:
   serializedVersion: 2
