@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Collections;
  
 public class Driver : MonoBehaviour
 {
@@ -45,7 +46,19 @@ public class Driver : MonoBehaviour
 
 
 
- 
+        IEnumerator overScene()
+       {
+        yield return new WaitForSeconds(2);
+        SceneManager.LoadScene("GameOverScene");
+       }
+
+       IEnumerator redFlash()
+       {
+        iceCreamVan.color = Color.red;
+        yield return new WaitForSeconds(0.3f);
+        iceCreamVan.color = Color.white;
+
+       }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -86,26 +99,13 @@ public class Driver : MonoBehaviour
         transform.Translate(0,moveAmount,0);
         
         //Debug.Log("In the game");
-         if (gameOver == true)
+         if (gameOver == true && health <= 0)
         {
-            delay = delay - Time.deltaTime;
+         StartCoroutine("overScene");
+        }
 
-          if (delay <= 0)
-           {
-              SceneManager.LoadScene("GameOverScene");
-           }
-       }
        healthText.text = "HEALTH: "+ health;
        scoreText.text = "SCORE: " + score;
-       if (redDelay > 0)
-        {
-            redDelay = redDelay - Time.deltaTime;
-
-            if (redDelay <= 0)
-            {
-                iceCreamVan.color = Color.white;
-            }
-        }
     }
  
  
@@ -121,8 +121,7 @@ public class Driver : MonoBehaviour
         {
             gameOver = true;
         }
-        iceCreamVan.color = Color.red;
-        redDelay = 0.3f;
+        StartCoroutine("redFlash");
 
     }   
 
