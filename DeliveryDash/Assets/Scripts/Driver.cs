@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using TMPro;
  
 public class Driver : MonoBehaviour
 {
@@ -20,6 +21,13 @@ public class Driver : MonoBehaviour
     AudioClip pickupSFX;
     [SerializeField]
     [Range(0,1)] float pickupSFXVolume = 0.5f;
+    [SerializeField]
+    TextMeshProUGUI healthText;
+    [SerializeField]
+    TextMeshProUGUI scoreText;
+    
+    [SerializeField]
+    SpriteRenderer iceCreamVan;
 
     [SerializeField]
     AudioClip deliverySFX;
@@ -29,7 +37,10 @@ public class Driver : MonoBehaviour
     [SerializeField]
     int health = 100;
     [SerializeField]
+    int score = 0;
+    [SerializeField]
     float delay = 2f;
+    float redDelay = 0f;
     bool gameOver = false;
 
 
@@ -84,6 +95,17 @@ public class Driver : MonoBehaviour
               SceneManager.LoadScene("GameOverScene");
            }
        }
+       healthText.text = "HEALTH: "+ health;
+       scoreText.text = "SCORE: " + score;
+       if (redDelay > 0)
+        {
+            redDelay = redDelay - Time.deltaTime;
+
+            if (redDelay <= 0)
+            {
+                iceCreamVan.color = Color.white;
+            }
+        }
     }
  
  
@@ -99,7 +121,11 @@ public class Driver : MonoBehaviour
         {
             gameOver = true;
         }
+        iceCreamVan.color = Color.red;
+        redDelay = 0.3f;
+
     }   
+
     void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log("Delivery driver collided with a trigger obect!");
@@ -110,7 +136,7 @@ public class Driver : MonoBehaviour
             hasPackage = true;
             Destroy(collision.gameObject, destroyDelayTimer);
             AudioSource.PlayClipAtPoint(pickupSFX,Camera.main.transform.position, pickupSFXVolume);
-            GetComponent<ParticleSystem>().Play();
+            //GetComponent<ParticleSystem>().Play();
         }
 
         else
@@ -123,7 +149,8 @@ public class Driver : MonoBehaviour
             Debug.Log("Delivered to monster!");
             hasPackage = false;
             AudioSource.PlayClipAtPoint(deliverySFX,Camera.main.transform.position, deliverySFXVolume);
-            GetComponent<ParticleSystem>().Stop();
+            //GetComponent<ParticleSystem>().Stop();
+            score = score + 1;
         }
     }
 
